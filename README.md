@@ -3,3 +3,4 @@
 ## Integrantes
 
 - Gonzalo Zavala
+- David Perez
