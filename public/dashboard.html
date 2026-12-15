@@ -12,11 +12,27 @@
     <span class="navbar-brand">HelpDesk ESPE | Panel Técnico</span>
     <div class="ms-auto d-flex align-items-center gap-3 text-white">
       <span id="userInfo" class="small"></span>
+      <a href="mobile-qr.html" class="btn btn-light btn-sm text-success fw-semibold">Escáner QR</a>
       <button class="btn btn-outline-light btn-sm" onclick="cerrarSesion()">Salir</button>
     </div>
   </nav>
 
   <div class="container-fluid py-4 px-4">
+    <!-- Barra de lectura rapida QR para escaner USB/Bluetooth HID -->
+    <div class="card kpi-card p-3 mb-3">
+      <div class="row g-2 align-items-center">
+        <div class="col-md-4">
+          <span class="fw-bold small text-success">Lectura Rápida QR (Escáner HID)</span>
+          <div class="text-muted" style="font-size: 0.78rem;">Escanee una etiqueta para precargar ticket e historial.</div>
+        </div>
+        <div class="col-md-8">
+          <div class="input-group input-group-sm">
+            <input type="text" id="hidQrDashboard" class="form-control" placeholder="Enfoque aquí y escanee el QR (ej. ACT-LAB01-045) + Enter">
+            <button class="btn btn-success" type="button" onclick="buscarQrDashboard()">Consultar Equipo</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- Tarjetas KPI -->
     <div class="row g-3 mb-4">
       <div class="col-md-2 col-6"><div class="card kpi-card p-3"><small class="text-muted">Activos TI</small><h3 id="kpiActivos" class="mb-0">0</h3></div></div>
@@ -186,17 +202,72 @@
     </div>
   </div>
 
-  <!-- Modal Ver QR -->
+ <!-- Modal Ver e Imprimir QR (soporta modo codigo HID o URL para camara movil) -->
   <div class="modal fade" id="modalQr" tabindex="-1">
     <div class="modal-dialog modal-sm text-center">
       <div class="modal-content p-3">
-        <h6 id="qrTitulo" class="fw-bold mb-2"></h6>
+        <h6 id="qrTitulo" class="fw-bold mb-1"></h6>
+        <small id="qrSubtitulo" class="text-muted d-block mb-2">Código plano (Escáner HID)</small>
         <img id="qrImagen" src="" alt="Código QR" class="img-fluid mx-auto mb-2" style="max-width: 220px;">
-        <button class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+        <div class="mb-2">
+          <input type="text" id="qrHostIp" class="form-control form-control-sm" placeholder="IP PC para móvil (ej. 192.168.1.15)">
+        </div>
+        <div class="btn-group btn-group-sm w-100 mb-2">
+          <button type="button" class="btn btn-outline-success" onclick="cambiarModoQr('codigo')">QR HID</button>
+          <button type="button" class="btn btn-outline-primary" onclick="cambiarModoQr('url')">QR Móvil (URL)</button>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-dark btn-sm w-100" onclick="imprimirEtiquetaQr()">Imprimir</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm w-100" data-bs-dismiss="modal">Cerrar</button>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- Modal Ticket Precargado automaticamente por lectura QR HID -->
+  <div class="modal fade" id="modalTicketQr" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h6 class="modal-title" id="qrModalEquipoTitulo">Equipo Identificado por QR</h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="qrModalEquipoInfo" class="alert alert-light border small mb-3"></div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <h6 class="small fw-bold">Nuevo Ticket Precargado</h6>
+              <form id="formTicketQrDash">
+                <input type="hidden" id="qrDashActivoCodigo">
+                <div class="mb-2">
+                  <label class="form-label small mb-1">Título</label>
+                  <input type="text" id="qrDashTitulo" class="form-control form-control-sm" required>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small mb-1">Prioridad (SLA)</label>
+                  <select id="qrDashPrioridad" class="form-select form-select-sm">
+                    <option value="Critica">Crítica (2h)</option>
+                    <option value="Alta">Alta (4h)</option>
+                    <option value="Media" selected>Media (12h)</option>
+                    <option value="Baja">Baja (24h)</option>
+                  </select>
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small mb-1">Descripción</label>
+                  <textarea id="qrDashDescripcion" class="form-control form-control-sm" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success btn-sm w-100">Crear Ticket</button>
+              </form>
+            </div>
+            <div class="col-md-6">
+              <h6 class="small fw-bold">Historial de Fallas del Equipo</h6>
+              <div id="qrDashHistorial" class="comment-box border rounded p-2 bg-light small"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script src="assets/js/api.js"></script>
