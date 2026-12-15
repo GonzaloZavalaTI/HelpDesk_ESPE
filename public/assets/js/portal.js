@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     `${user.nombre} (${user.departamento})`;
   modalDetalle = new bootstrap.Modal(document.getElementById("modalDetalle"));
 
-  // Permite disparar la busqueda al presionar Enter (escaner QR HID)
+  // Permite disparar la busqueda al presionar Enter desde un escaner QR HID
   document.getElementById("qrInput").addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
@@ -30,8 +30,13 @@ async function cargarSelectActivos() {
     .join("");
 }
 
+// Consulta el equipo por QR (codigo plano o URL) y muestra su historial reciente
 async function buscarPorQr() {
-  const codigo = document.getElementById("qrInput").value.trim().toUpperCase();
+  const raw = document.getElementById("qrInput").value.trim();
+  const match = raw.match(/codigo=([^&\s]+)/i);
+  const codigo = (match && match[1] ? decodeURIComponent(match[1]) : raw)
+    .trim()
+    .toUpperCase();
   const box = document.getElementById("infoEquipo");
   if (!codigo) return;
 
@@ -40,9 +45,22 @@ async function buscarPorQr() {
       `/activos.php?codigo=${encodeURIComponent(codigo)}`,
     );
     document.getElementById("tActivo").value = data.activo.codigo;
-    box.innerHTML = `<strong>${escapeHtml(data.activo.nombre)}</strong> (${escapeHtml(data.activo.ubicacion)})<br>
-      Historial de fallas previas: <strong>${data.historial_tickets.length}</strong>`;
+
+    const ultimos = (data.historial_tickets || [])
+      .slice(0, 3)
+      .map(
+        (t) =>
+          `<li>${escapeHtml(t.codigo_ticket)} (${escapeHtml(t.estado)}): ${escapeHtml(t.titulo)}</li>`,
+      )
+      .join("");
+
+    box.innerHTML = `
+      <strong>${escapeHtml(data.activo.nombre)}</strong> (${escapeHtml(data.activo.ubicacion)})<br>
+      Historial de fallas previas: <strong>${data.historial_tickets.length}</strong>
+      ${ultimos ? `<ul class="mb-0 mt-1 ps-3">${ultimos}</ul>` : ""}
+    `;
     box.className = "alert alert-info py-2 small";
+    document.getElementById("tTitulo").focus();
   } catch (err) {
     box.textContent = err.message;
     box.className = "alert alert-danger py-2 small";

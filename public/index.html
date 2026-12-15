@@ -33,7 +33,7 @@
 
   <script src="assets/js/api.js"></script>
   <script>
-    // Conserva destino seguro local cuando el usuario llega desde un QR movil sin sesion
+    // Conserva destino local seguro cuando el usuario llega desde un QR movil sin sesion
     function obtenerDestinoPostLogin(rol) {
       const next = new URLSearchParams(window.location.search).get('next') || '';
       if (next && !next.startsWith('http') && !next.startsWith('//') && !next.includes('..')) {
