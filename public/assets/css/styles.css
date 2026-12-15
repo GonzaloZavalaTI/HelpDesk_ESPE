@@ -1,0 +1,45 @@
+body {
+  background-color: #f4f6f9;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.kpi-card {
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.sla-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.sla-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.sla-verde { background-color: #d1e7dd; color: #0f5132; }
+.sla-verde .sla-dot { background-color: #198754; }
+
+.sla-amarillo { background-color: #fff3cd; color: #664d03; }
+.sla-amarillo .sla-dot { background-color: #ffc107; }
+
+.sla-rojo { background-color: #f8d7da; color: #842029; }
+.sla-rojo .sla-dot { background-color: #dc3545; }
+
+.comment-box {
+  max-height: 260px;
+  overflow-y: auto;
+}
