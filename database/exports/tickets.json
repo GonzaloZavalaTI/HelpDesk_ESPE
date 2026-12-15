@@ -1,0 +1,786 @@
+[
+    {
+        "_id": {
+            "$oid": "6b20a5cefe1f274a3e8251a2"
+        },
+        "codigo_ticket": "TCK-2026-001",
+        "activo_codigo": "ACT-LAB01-012",
+        "activo_nombre": "Laptop Dell Latitude 5430",
+        "comentarios": [
+            {
+                "autor_email": "docente@espe.edu.ec",
+                "autor_nombre": "Maria Fernanda Ruiz",
+                "rol": "usuario_final",
+                "mensaje": "Se reporta caida intermitente en red institucional.",
+                "fecha": {
+                    "$date": "2026-12-15T01:28:35Z"
+                }
+            }
+        ],
+        "descripcion": "La tarjeta Wi-Fi pierde senal de forma intermitente al cambiar de aula.",
+        "estado": "Abierto",
+        "fecha_cierre": null,
+        "fecha_creacion": {
+            "$date": "2026-12-15T01:28:35Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-12-16T01:28:35Z"
+        },
+        "prioridad": "Baja",
+        "reportado_por": {
+            "email": "docente@espe.edu.ec",
+            "nombre": "Maria Fernanda Ruiz"
+        },
+        "sla_cumplido": null,
+        "sla_horas": 24,
+        "tecnico_asignado": {
+            "email": "tecnico1@espe.edu.ec",
+            "nombre": "Andrea Morales"
+        },
+        "titulo": "Actualizacion pendiente de drivers de red"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cefe1f274a3e8251a3"
+        },
+        "codigo_ticket": "TCK-2026-002",
+        "activo_codigo": "ACT-BIB01-011",
+        "activo_nombre": "Impresora Epson EcoTank L6270",
+        "comentarios": [
+            {
+                "autor_email": "estudiante@espe.edu.ec",
+                "autor_nombre": "Diego Salazar",
+                "rol": "usuario_final",
+                "mensaje": "Las hojas de prueba salen cortadas en la parte superior.",
+                "fecha": {
+                    "$date": "2026-12-15T00:28:35Z"
+                }
+            },
+            {
+                "autor_email": "admin@espe.edu.ec",
+                "autor_nombre": "Carlos Mendoza",
+                "rol": "admin_tecnico",
+                "mensaje": "Se inicia limpieza profunda de inyectores en sitio.",
+                "fecha": {
+                    "$date": "2026-12-15T01:28:35Z"
+                }
+            }
+        ],
+        "descripcion": "Los documentos salen con lineas blancas horizontales en texto negro.",
+        "estado": "En Proceso",
+        "fecha_cierre": null,
+        "fecha_creacion": {
+            "$date": "2026-12-15T00:28:35Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-12-15T12:28:35Z"
+        },
+        "prioridad": "Media",
+        "reportado_por": {
+            "email": "estudiante@espe.edu.ec",
+            "nombre": "Diego Salazar"
+        },
+        "sla_cumplido": null,
+        "sla_horas": 12,
+        "tecnico_asignado": {
+            "email": "admin@espe.edu.ec",
+            "nombre": "Carlos Mendoza"
+        },
+        "titulo": "Alineacion de cabezales por impresion borrosa"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cffe1f274a3e8251a4"
+        },
+        "codigo_ticket": "TCK-2026-003",
+        "activo_codigo": "ACT-AUL03-021",
+        "activo_nombre": "Proyector BenQ MX560",
+        "comentarios": [
+            {
+                "autor_email": "docente@espe.edu.ec",
+                "autor_nombre": "Maria Fernanda Ruiz",
+                "rol": "usuario_final",
+                "mensaje": "Se requiere revision antes de la clase de la tarde.",
+                "fecha": {
+                    "$date": "2026-12-15T01:58:35Z"
+                }
+            }
+        ],
+        "descripcion": "La imagen parpadea cuando se mueve la mesa del docente.",
+        "estado": "Abierto",
+        "fecha_cierre": null,
+        "fecha_creacion": {
+            "$date": "2026-12-15T01:58:35Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-12-15T05:58:35Z"
+        },
+        "prioridad": "Alta",
+        "reportado_por": {
+            "email": "docente@espe.edu.ec",
+            "nombre": "Maria Fernanda Ruiz"
+        },
+        "sla_cumplido": null,
+        "sla_horas": 4,
+        "tecnico_asignado": {
+            "email": "tecnico2@espe.edu.ec",
+            "nombre": "Luis Paredes"
+        },
+        "titulo": "Cable HDMI flojo en soporte de techo"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cffe1f274a3e8251a5"
+        },
+        "codigo_ticket": "TCK-2026-004",
+        "activo_codigo": "ACT-LAB01-045",
+        "activo_nombre": "Proyector Epson PowerLite X49",
+        "comentarios": [
+            {
+                "autor_email": "docente@espe.edu.ec",
+                "autor_nombre": "Maria Fernanda Ruiz",
+                "rol": "usuario_final",
+                "mensaje": "El proyector se apago en medio de la practica de laboratorio.",
+                "fecha": {
+                    "$date": "2026-12-14T23:13:35Z"
+                }
+            },
+            {
+                "autor_email": "tecnico1@espe.edu.ec",
+                "autor_nombre": "Andrea Morales",
+                "rol": "admin_tecnico",
+                "mensaje": "Filtro de aire obstruido; se realiza limpieza y prueba termica.",
+                "fecha": {
+                    "$date": "2026-12-15T00:58:35Z"
+                }
+            }
+        ],
+        "descripcion": "El equipo se apaga despues de 15 minutos con LED naranja encendido.",
+        "estado": "En Proceso",
+        "fecha_cierre": null,
+        "fecha_creacion": {
+            "$date": "2026-12-14T23:13:36Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-12-15T03:13:36Z"
+        },
+        "prioridad": "Alta",
+        "reportado_por": {
+            "email": "docente@espe.edu.ec",
+            "nombre": "Maria Fernanda Ruiz"
+        },
+        "sla_cumplido": null,
+        "sla_horas": 4,
+        "tecnico_asignado": {
+            "email": "tecnico1@espe.edu.ec",
+            "nombre": "Andrea Morales"
+        },
+        "titulo": "Sobrecalentamiento de lampara en proyector"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cffe1f274a3e8251a6"
+        },
+        "codigo_ticket": "TCK-2026-005",
+        "activo_codigo": "ACT-LAB02-008",
+        "activo_nombre": "Switch Cisco Catalyst 2960-X",
+        "comentarios": [
+            {
+                "autor_email": "estudiante@espe.edu.ec",
+                "autor_nombre": "Diego Salazar",
+                "rol": "usuario_final",
+                "mensaje": "Los equipos 10 al 17 no reciben direccion IP.",
+                "fecha": {
+                    "$date": "2026-12-15T00:53:35Z"
+                }
+            },
+            {
+                "autor_email": "tecnico2@espe.edu.ec",
+                "autor_nombre": "Luis Paredes",
+                "rol": "admin_tecnico",
+                "mensaje": "Detectado bucle en puerto Fa0\/14; aplicando port-security.",
+                "fecha": {
+                    "$date": "2026-12-15T01:48:35Z"
+                }
+            }
+        ],
+        "descripcion": "Ocho estaciones quedaron sin enlace Ethernet al iniciar la jornada.",
+        "estado": "En Proceso",
+        "fecha_cierre": null,
+        "fecha_creacion": {
+            "$date": "2026-12-15T00:53:36Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-12-15T02:53:36Z"
+        },
+        "prioridad": "Critica",
+        "reportado_por": {
+            "email": "estudiante@espe.edu.ec",
+            "nombre": "Diego Salazar"
+        },
+        "sla_cumplido": null,
+        "sla_horas": 2,
+        "tecnico_asignado": {
+            "email": "tecnico2@espe.edu.ec",
+            "nombre": "Luis Paredes"
+        },
+        "titulo": "Caida parcial de puertos en fila derecha del Lab 02"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cffe1f274a3e8251a7"
+        },
+        "codigo_ticket": "TCK-2026-006",
+        "activo_codigo": "ACT-RED01-004",
+        "activo_nombre": "Switch Aruba 2530-24G",
+        "comentarios": [
+            {
+                "autor_email": "docente@espe.edu.ec",
+                "autor_nombre": "Maria Fernanda Ruiz",
+                "rol": "usuario_final",
+                "mensaje": "Sin acceso al sistema academico desde el piso 1.",
+                "fecha": {
+                    "$date": "2026-12-14T21:28:35Z"
+                }
+            },
+            {
+                "autor_email": "admin@espe.edu.ec",
+                "autor_nombre": "Carlos Mendoza",
+                "rol": "admin_tecnico",
+                "mensaje": "A la espera de transceiver SFP de repuesto en bodega.",
+                "fecha": {
+                    "$date": "2026-12-15T00:28:35Z"
+                }
+            }
+        ],
+        "descripcion": "El modulo SFP uplink no negocia velocidad con el switch core.",
+        "estado": "Abierto",
+        "fecha_cierre": null,
+        "fecha_creacion": {
+            "$date": "2026-12-14T21:28:36Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-12-14T23:28:36Z"
+        },
+        "prioridad": "Critica",
+        "reportado_por": {
+            "email": "docente@espe.edu.ec",
+            "nombre": "Maria Fernanda Ruiz"
+        },
+        "sla_cumplido": null,
+        "sla_horas": 2,
+        "tecnico_asignado": {
+            "email": "admin@espe.edu.ec",
+            "nombre": "Carlos Mendoza"
+        },
+        "titulo": "Perdida total de enlace en VLAN administrativa"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cffe1f274a3e8251a8"
+        },
+        "codigo_ticket": "TCK-2026-007",
+        "activo_codigo": "ACT-ADM01-003",
+        "activo_nombre": "Impresora HP LaserJet Pro M404dn",
+        "comentarios": [
+            {
+                "autor_email": "docente@espe.edu.ec",
+                "autor_nombre": "Maria Fernanda Ruiz",
+                "rol": "usuario_final",
+                "mensaje": "No se pueden imprimir actas de secretaria.",
+                "fecha": {
+                    "$date": "2026-12-14T19:28:35Z"
+                }
+            },
+            {
+                "autor_email": "tecnico1@espe.edu.ec",
+                "autor_nombre": "Andrea Morales",
+                "rol": "admin_tecnico",
+                "mensaje": "Rodillo de presion desgastado; desmontando fusor para reemplazo.",
+                "fecha": {
+                    "$date": "2026-12-14T23:28:35Z"
+                }
+            }
+        ],
+        "descripcion": "La impresora detiene cada trabajo de mas de cinco paginas con codigo 13.B9.",
+        "estado": "En Proceso",
+        "fecha_cierre": null,
+        "fecha_creacion": {
+            "$date": "2026-12-14T19:28:36Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-12-14T23:28:36Z"
+        },
+        "prioridad": "Alta",
+        "reportado_por": {
+            "email": "docente@espe.edu.ec",
+            "nombre": "Maria Fernanda Ruiz"
+        },
+        "sla_cumplido": null,
+        "sla_horas": 4,
+        "tecnico_asignado": {
+            "email": "tecnico1@espe.edu.ec",
+            "nombre": "Andrea Morales"
+        },
+        "titulo": "Atasco recurrente en unidad fusora"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5d0fe1f274a3e8251a9"
+        },
+        "codigo_ticket": "TCK-2026-008",
+        "activo_codigo": "ACT-LAB02-019",
+        "activo_nombre": "Laptop Lenovo ThinkPad E14 Gen 4",
+        "comentarios": [
+            {
+                "autor_email": "estudiante@espe.edu.ec",
+                "autor_nombre": "Diego Salazar",
+                "rol": "usuario_final",
+                "mensaje": "Solo funciona conectando un teclado USB externo.",
+                "fecha": {
+                    "$date": "2026-12-12T20:28:35Z"
+                }
+            },
+            {
+                "autor_email": "admin@espe.edu.ec",
+                "autor_nombre": "Carlos Mendoza",
+                "rol": "admin_tecnico",
+                "mensaje": "Se reinstalo el controlador PS\/2 y se valido reinicio limpio.",
+                "fecha": {
+                    "$date": "2026-12-13T00:28:35Z"
+                }
+            }
+        ],
+        "descripcion": "El teclado interno no responde en pantalla de inicio de sesion.",
+        "estado": "Cerrado",
+        "fecha_cierre": {
+            "$date": "2026-12-13T00:28:36Z"
+        },
+        "fecha_creacion": {
+            "$date": "2026-12-12T20:28:36Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-12-13T08:28:36Z"
+        },
+        "prioridad": "Media",
+        "reportado_por": {
+            "email": "estudiante@espe.edu.ec",
+            "nombre": "Diego Salazar"
+        },
+        "sla_cumplido": true,
+        "sla_horas": 12,
+        "tecnico_asignado": {
+            "email": "admin@espe.edu.ec",
+            "nombre": "Carlos Mendoza"
+        },
+        "titulo": "Teclado bloqueado tras actualizacion del sistema"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5d0fe1f274a3e8251aa"
+        },
+        "codigo_ticket": "TCK-2026-009",
+        "activo_codigo": "ACT-AUD01-002",
+        "activo_nombre": "Proyector Optoma X371",
+        "comentarios": [
+            {
+                "autor_email": "docente@espe.edu.ec",
+                "autor_nombre": "Maria Fernanda Ruiz",
+                "rol": "usuario_final",
+                "mensaje": "Evento programado requiere proyeccion inmediata.",
+                "fecha": {
+                    "$date": "2026-12-11T21:28:35Z"
+                }
+            },
+            {
+                "autor_email": "tecnico2@espe.edu.ec",
+                "autor_nombre": "Luis Paredes",
+                "rol": "admin_tecnico",
+                "mensaje": "Se reemplazo cable HDMI de 15m; tomo 3 horas por cableado en ducto.",
+                "fecha": {
+                    "$date": "2026-12-12T00:28:35Z"
+                }
+            }
+        ],
+        "descripcion": "El conmutador de video no proyecta la laptop principal.",
+        "estado": "Resuelto",
+        "fecha_cierre": {
+            "$date": "2026-12-12T00:28:37Z"
+        },
+        "fecha_creacion": {
+            "$date": "2026-12-11T21:28:37Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-12-11T23:28:37Z"
+        },
+        "prioridad": "Critica",
+        "reportado_por": {
+            "email": "docente@espe.edu.ec",
+            "nombre": "Maria Fernanda Ruiz"
+        },
+        "sla_cumplido": false,
+        "sla_horas": 2,
+        "tecnico_asignado": {
+            "email": "tecnico2@espe.edu.ec",
+            "nombre": "Luis Paredes"
+        },
+        "titulo": "Sin senal VGA\/HDMI en ceremonia de auditorio"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5d0fe1f274a3e8251ab"
+        },
+        "codigo_ticket": "TCK-2026-010",
+        "activo_codigo": "ACT-LAB03-030",
+        "activo_nombre": "Laptop HP ProBook 450 G9",
+        "comentarios": [
+            {
+                "autor_email": "estudiante@espe.edu.ec",
+                "autor_nombre": "Diego Salazar",
+                "rol": "usuario_final",
+                "mensaje": "El equipo se apaga al desconectar el adaptador.",
+                "fecha": {
+                    "$date": "2026-12-06T16:28:35Z"
+                }
+            },
+            {
+                "autor_email": "tecnico1@espe.edu.ec",
+                "autor_nombre": "Andrea Morales",
+                "rol": "admin_tecnico",
+                "mensaje": "Se calibro BIOS y se cambio adaptador AC de 65W defectuoso.",
+                "fecha": {
+                    "$date": "2026-12-07T00:28:35Z"
+                }
+            }
+        ],
+        "descripcion": "El cargador indica conexion pero el porcentaje no sube.",
+        "estado": "Cerrado",
+        "fecha_cierre": {
+            "$date": "2026-12-07T00:28:37Z"
+        },
+        "fecha_creacion": {
+            "$date": "2026-12-06T16:28:37Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-12-07T16:28:37Z"
+        },
+        "prioridad": "Baja",
+        "reportado_por": {
+            "email": "estudiante@espe.edu.ec",
+            "nombre": "Diego Salazar"
+        },
+        "sla_cumplido": true,
+        "sla_horas": 24,
+        "tecnico_asignado": {
+            "email": "tecnico1@espe.edu.ec",
+            "nombre": "Andrea Morales"
+        },
+        "titulo": "Bateria no carga por encima del 10 por ciento"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5d0fe1f274a3e8251ac"
+        },
+        "codigo_ticket": "TCK-2026-011",
+        "activo_codigo": "ACT-LAB01-045",
+        "activo_nombre": "Proyector Epson PowerLite X49",
+        "comentarios": [
+            {
+                "autor_email": "docente@espe.edu.ec",
+                "autor_nombre": "Maria Fernanda Ruiz",
+                "rol": "usuario_final",
+                "mensaje": "La presentacion se muestra de cabeza.",
+                "fecha": {
+                    "$date": "2026-12-05T20:28:35Z"
+                }
+            },
+            {
+                "autor_email": "admin@espe.edu.ec",
+                "autor_nombre": "Carlos Mendoza",
+                "rol": "admin_tecnico",
+                "mensaje": "Ajustado modo Frontal\/Techo en menu de proyeccion.",
+                "fecha": {
+                    "$date": "2026-12-05T22:28:35Z"
+                }
+            }
+        ],
+        "descripcion": "Al reiniciar el equipo se perdio la configuracion de montaje en techo.",
+        "estado": "Cerrado",
+        "fecha_cierre": {
+            "$date": "2026-12-05T22:28:37Z"
+        },
+        "fecha_creacion": {
+            "$date": "2026-12-05T20:28:37Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-12-06T08:28:37Z"
+        },
+        "prioridad": "Media",
+        "reportado_por": {
+            "email": "docente@espe.edu.ec",
+            "nombre": "Maria Fernanda Ruiz"
+        },
+        "sla_cumplido": true,
+        "sla_horas": 12,
+        "tecnico_asignado": {
+            "email": "admin@espe.edu.ec",
+            "nombre": "Carlos Mendoza"
+        },
+        "titulo": "Imagen invertida en pantalla de proyeccion"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5d1fe1f274a3e8251ad"
+        },
+        "codigo_ticket": "TCK-2026-012",
+        "activo_codigo": "ACT-ADM01-003",
+        "activo_nombre": "Impresora HP LaserJet Pro M404dn",
+        "comentarios": [
+            {
+                "autor_email": "docente@espe.edu.ec",
+                "autor_nombre": "Maria Fernanda Ruiz",
+                "rol": "usuario_final",
+                "mensaje": "Ninguna PC logra imprimir desde las 08:00.",
+                "fecha": {
+                    "$date": "2026-12-04T18:28:35Z"
+                }
+            },
+            {
+                "autor_email": "tecnico2@espe.edu.ec",
+                "autor_nombre": "Luis Paredes",
+                "rol": "admin_tecnico",
+                "mensaje": "Conflicto de IP estatica resuelto en servidor DHCP.",
+                "fecha": {
+                    "$date": "2026-12-05T00:28:35Z"
+                }
+            }
+        ],
+        "descripcion": "Los trabajos enviados desde cuatro equipos quedan en estado pendiente.",
+        "estado": "Resuelto",
+        "fecha_cierre": {
+            "$date": "2026-12-05T00:28:37Z"
+        },
+        "fecha_creacion": {
+            "$date": "2026-12-04T18:28:37Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-12-04T22:28:37Z"
+        },
+        "prioridad": "Alta",
+        "reportado_por": {
+            "email": "docente@espe.edu.ec",
+            "nombre": "Maria Fernanda Ruiz"
+        },
+        "sla_cumplido": false,
+        "sla_horas": 4,
+        "tecnico_asignado": {
+            "email": "tecnico2@espe.edu.ec",
+            "nombre": "Luis Paredes"
+        },
+        "titulo": "Cola de impresion bloqueada en red de secretaria"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5d1fe1f274a3e8251ae"
+        },
+        "codigo_ticket": "TCK-2026-013",
+        "activo_codigo": "ACT-LAB02-008",
+        "activo_nombre": "Switch Cisco Catalyst 2960-X",
+        "comentarios": [
+            {
+                "autor_email": "docente@espe.edu.ec",
+                "autor_nombre": "Maria Fernanda Ruiz",
+                "rol": "usuario_final",
+                "mensaje": "Requerido para evaluacion practica de la semana.",
+                "fecha": {
+                    "$date": "2026-11-28T18:28:35Z"
+                }
+            },
+            {
+                "autor_email": "tecnico2@espe.edu.ec",
+                "autor_nombre": "Luis Paredes",
+                "rol": "admin_tecnico",
+                "mensaje": "VLAN 30 aplicada y guardada en startup-config.",
+                "fecha": {
+                    "$date": "2026-11-28T23:28:35Z"
+                }
+            }
+        ],
+        "descripcion": "Se requiere aislar los puertos 1 al 8 en VLAN 30 para laboratorio.",
+        "estado": "Cerrado",
+        "fecha_cierre": {
+            "$date": "2026-11-28T23:28:38Z"
+        },
+        "fecha_creacion": {
+            "$date": "2026-11-28T18:28:38Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-11-29T06:28:38Z"
+        },
+        "prioridad": "Media",
+        "reportado_por": {
+            "email": "docente@espe.edu.ec",
+            "nombre": "Maria Fernanda Ruiz"
+        },
+        "sla_cumplido": true,
+        "sla_horas": 12,
+        "tecnico_asignado": {
+            "email": "tecnico2@espe.edu.ec",
+            "nombre": "Luis Paredes"
+        },
+        "titulo": "Configuracion de VLAN para practica de redes"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5d1fe1f274a3e8251af"
+        },
+        "codigo_ticket": "TCK-2026-014",
+        "activo_codigo": "ACT-BIB01-011",
+        "activo_nombre": "Impresora Epson EcoTank L6270",
+        "comentarios": [
+            {
+                "autor_email": "estudiante@espe.edu.ec",
+                "autor_nombre": "Diego Salazar",
+                "rol": "usuario_final",
+                "mensaje": "Nivel de tinta negra por debajo del minimo.",
+                "fecha": {
+                    "$date": "2026-11-26T12:28:35Z"
+                }
+            },
+            {
+                "autor_email": "tecnico1@espe.edu.ec",
+                "autor_nombre": "Andrea Morales",
+                "rol": "admin_tecnico",
+                "mensaje": "Tanques recargados y prueba de impresion completada.",
+                "fecha": {
+                    "$date": "2026-11-26T22:28:35Z"
+                }
+            }
+        ],
+        "descripcion": "El panel solicita mantenimiento preventivo de tinta negra.",
+        "estado": "Cerrado",
+        "fecha_cierre": {
+            "$date": "2026-11-26T22:28:38Z"
+        },
+        "fecha_creacion": {
+            "$date": "2026-11-26T12:28:38Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-11-27T12:28:38Z"
+        },
+        "prioridad": "Baja",
+        "reportado_por": {
+            "email": "estudiante@espe.edu.ec",
+            "nombre": "Diego Salazar"
+        },
+        "sla_cumplido": true,
+        "sla_horas": 24,
+        "tecnico_asignado": {
+            "email": "tecnico1@espe.edu.ec",
+            "nombre": "Andrea Morales"
+        },
+        "titulo": "Recarga de tinta y reseteo de contador de almohadilla"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5d2fe1f274a3e8251b0"
+        },
+        "codigo_ticket": "TCK-2026-015",
+        "activo_codigo": "ACT-LAB01-012",
+        "activo_nombre": "Laptop Dell Latitude 5430",
+        "comentarios": [
+            {
+                "autor_email": "docente@espe.edu.ec",
+                "autor_nombre": "Maria Fernanda Ruiz",
+                "rol": "usuario_final",
+                "mensaje": "Falla al iniciar contenedores y maquinas virtuales en clase.",
+                "fecha": {
+                    "$date": "2026-11-22T17:28:35Z"
+                }
+            },
+            {
+                "autor_email": "admin@espe.edu.ec",
+                "autor_nombre": "Carlos Mendoza",
+                "rol": "admin_tecnico",
+                "mensaje": "Se habilito VT-x en BIOS y se actualizo el hipervisor; demoro 6 horas por respaldo previo.",
+                "fecha": {
+                    "$date": "2026-11-22T23:28:35Z"
+                }
+            }
+        ],
+        "descripcion": "El equipo se reinicia con error de hipervisor al iniciar maquinas virtuales.",
+        "estado": "Cerrado",
+        "fecha_cierre": {
+            "$date": "2026-11-22T23:28:38Z"
+        },
+        "fecha_creacion": {
+            "$date": "2026-11-22T17:28:38Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-11-22T21:28:38Z"
+        },
+        "prioridad": "Alta",
+        "reportado_por": {
+            "email": "docente@espe.edu.ec",
+            "nombre": "Maria Fernanda Ruiz"
+        },
+        "sla_cumplido": false,
+        "sla_horas": 4,
+        "tecnico_asignado": {
+            "email": "admin@espe.edu.ec",
+            "nombre": "Carlos Mendoza"
+        },
+        "titulo": "Pantalla azul al abrir entorno de virtualizacion"
+    },
+    {
+        "_id": {
+            "$oid": "6b219504f22a805ed70f9a64"
+        },
+        "codigo_ticket": "TCK-2026-016",
+        "activo_codigo": "ACT-LAB01-045",
+        "activo_nombre": "Proyector Epson PowerLite X49",
+        "titulo": "Prueba de ticket con SLA Critico",
+        "descripcion": "Verificacion de creacion de ticket y comentario inicial.",
+        "prioridad": "Critica",
+        "sla_horas": 2,
+        "estado": "Resuelto",
+        "reportado_por": {
+            "email": "admin@espe.edu.ec",
+            "nombre": "Carlos Mendoza"
+        },
+        "tecnico_asignado": {
+            "email": "tecnico1@espe.edu.ec",
+            "nombre": "Andrea Morales"
+        },
+        "fecha_creacion": {
+            "$date": "2026-12-15T19:29:08.508Z"
+        },
+        "fecha_limite_sla": {
+            "$date": "2026-12-15T21:29:08.508Z"
+        },
+        "fecha_cierre": {
+            "$date": "2026-12-15T19:31:11.182Z"
+        },
+        "sla_cumplido": true,
+        "comentarios": [
+            {
+                "autor_email": "admin@espe.edu.ec",
+                "autor_nombre": "Carlos Mendoza",
+                "rol": "admin_tecnico",
+                "mensaje": "Ticket registrado: Verificacion de creacion de ticket y comentario inicial.",
+                "fecha": {
+                    "$date": "2026-12-15T19:29:08.508Z"
+                }
+            },
+            {
+                "autor_email": "admin@espe.edu.ec",
+                "autor_nombre": "Carlos Mendoza",
+                "rol": "admin_tecnico",
+                "mensaje": "Prueba superada y cierre dentro del SLA.",
+                "fecha": {
+                    "$date": "2026-12-15T19:31:11.182Z"
+                }
+            }
+        ]
+    }
+]

@@ -1,0 +1,481 @@
+{
+  "info": {
+    "name": "HelpDesk_ESPE - API REST",
+    "description": "Coleccion ejecutable para validar autenticacion, CRUD de activos, QR, tickets con SLA y comentarios anidados, dashboard con Aggregation Pipelines y acta PDF.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/HelpDesk_ESPE",
+      "type": "string"
+    },
+    {
+      "key": "ticket_prueba",
+      "value": "TCK-2026-001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Autenticacion",
+      "item": [
+        {
+          "name": "Verificar 401 sin sesion (GET me)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Devuelve 401 sin sesion', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/auth/me.php"
+          }
+        },
+        {
+          "name": "Login credenciales invalidas (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Devuelve 401 con clave incorrecta', function () { pm.response.to.have.status(401); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@espe.edu.ec\",\n  \"password\": \"ClaveIncorrecta\"\n}"
+            },
+            "url": "{{base_url}}/api/auth/login.php"
+          }
+        },
+        {
+          "name": "Login admin_tecnico (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login exitoso 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Rol admin_tecnico', function () { pm.expect(pm.response.json().usuario.rol).to.eql('admin_tecnico'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@espe.edu.ec\",\n  \"password\": \"Admin123*\"\n}"
+            },
+            "url": "{{base_url}}/api/auth/login.php"
+          }
+        },
+        {
+          "name": "Consultar sesion actual (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sesion activa 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/auth/me.php"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Activos TI y QR",
+      "item": [
+        {
+          "name": "Listar todos los activos (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Minimo 10 activos', function () { pm.expect(pm.response.json().total).to.be.at.least(10); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/activos.php"
+          }
+        },
+        {
+          "name": "Consultar activo por codigo QR con historial (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Incluye historial_tickets', function () { pm.expect(pm.response.json()).to.have.property('historial_tickets'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/activos.php?codigo=ACT-LAB01-045"
+          }
+        },
+        {
+          "name": "Consultar activo inexistente (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/activos.php?codigo=ACT-NO-EXISTE"
+          }
+        },
+        {
+          "name": "Crear activo con datos incompletos (400)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 400', function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{base_url}}/api/activos.php"
+          }
+        },
+        {
+          "name": "Crear activo de prueba (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"ACT-TEST-999\",\n  \"nombre\": \"Monitor Dell P2422H\",\n  \"tipo\": \"Monitor\",\n  \"marca\": \"Dell\",\n  \"modelo\": \"P2422H\",\n  \"serie\": \"DLL-2422-0999\",\n  \"ubicacion\": \"Laboratorio Pruebas\",\n  \"estado\": \"Operativo\"\n}"
+            },
+            "url": "{{base_url}}/api/activos.php"
+          }
+        },
+        {
+          "name": "Actualizar activo de prueba (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"ACT-TEST-999\",\n  \"estado\": \"En Mantenimiento\"\n}"
+            },
+            "url": "{{base_url}}/api/activos.php"
+          }
+        },
+        {
+          "name": "Eliminar activo de prueba (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/api/activos.php?codigo=ACT-TEST-999"
+          }
+        },
+        {
+          "name": "Generar imagen QR PNG del activo (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Content-Type image/png', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('image/png'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/qr.php?codigo=ACT-LAB01-045"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Tickets, SLA y Comentarios Anidados",
+      "item": [
+        {
+          "name": "Listar tickets con semaforo SLA (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Minimo 15 tickets', function () { pm.expect(pm.response.json().total).to.be.at.least(15); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/tickets.php"
+          }
+        },
+        {
+          "name": "Crear ticket con calculo automatico de SLA (201)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', function () { pm.response.to.have.status(201); });",
+                  "const body = pm.response.json();",
+                  "pm.test('SLA Critica es 2 horas', function () { pm.expect(body.ticket.sla_horas).to.eql(2); });",
+                  "pm.collectionVariables.set('ticket_prueba', body.ticket.codigo_ticket);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo_codigo\": \"ACT-LAB01-045\",\n  \"titulo\": \"Prueba automatizada Postman SLA Critica\",\n  \"descripcion\": \"Validacion de creacion de ticket y comentario inicial anidado.\",\n  \"prioridad\": \"Critica\",\n  \"tecnico_email\": \"tecnico1@espe.edu.ec\"\n}"
+            },
+            "url": "{{base_url}}/api/tickets.php"
+          }
+        },
+        {
+          "name": "Actualizar estado y agregar comentario anidado (PATCH 200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+                  "const t = pm.response.json().ticket;",
+                  "pm.test('Estado actualizado a Resuelto', function () { pm.expect(t.estado).to.eql('Resuelto'); });",
+                  "pm.test('Comentarios anidados registrados', function () { pm.expect(t.comentarios.length).to.be.at.least(2); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo_ticket\": \"{{ticket_prueba}}\",\n  \"estado\": \"Resuelto\",\n  \"comentario\": \"Incidencia verificada y cerrada dentro del tiempo SLA.\"\n}"
+            },
+            "url": "{{base_url}}/api/tickets.php"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Dashboard Analitico y Reporte PDF",
+      "item": [
+        {
+          "name": "Metricas Dashboard con Aggregation Pipelines (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+                  "const g = pm.response.json().graficos;",
+                  "pm.test('Contiene los 3 pipelines requeridos', function () {",
+                  "  pm.expect(g).to.have.property('tickets_por_estado');",
+                  "  pm.expect(g).to.have.property('carga_por_tecnico');",
+                  "  pm.expect(g).to.have.property('sla_semanal');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/dashboard.php"
+          }
+        },
+        {
+          "name": "Descargar Acta de Cierre PDF (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Content-Type application/pdf', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/pdf'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/reportes/acta_cierre_pdf.php?codigo_ticket={{ticket_prueba}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Control de Roles y Cierre de Sesion",
+      "item": [
+        {
+          "name": "Login usuario_final (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Rol usuario_final', function () { pm.expect(pm.response.json().usuario.rol).to.eql('usuario_final'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"docente@espe.edu.ec\",\n  \"password\": \"Usuario123*\"\n}"
+            },
+            "url": "{{base_url}}/api/auth/login.php"
+          }
+        },
+        {
+          "name": "Restriccion dashboard para usuario_final (403)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Devuelve 403 Forbidden', function () { pm.response.to.have.status(403); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/dashboard.php"
+          }
+        },
+        {
+          "name": "Cerrar sesion (POST logout 200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Logout 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/api/auth/logout.php"
+          }
+        }
+      ]
+    }
+  ]
+}

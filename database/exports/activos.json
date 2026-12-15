@@ -1,0 +1,162 @@
+[
+    {
+        "_id": {
+            "$oid": "6b20a5ccfe1f274a3e825198"
+        },
+        "codigo": "ACT-LAB01-045",
+        "estado": "Operativo",
+        "fecha_registro": {
+            "$date": "2026-10-16T02:28:33Z"
+        },
+        "marca": "Epson",
+        "modelo": "PowerLite X49",
+        "nombre": "Proyector Epson PowerLite X49",
+        "serie": "EPS-X49-0045",
+        "tipo": "Proyector",
+        "ubicacion": "Edificio A - Laboratorio 01"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5ccfe1f274a3e825199"
+        },
+        "codigo": "ACT-LAB01-012",
+        "estado": "Operativo",
+        "fecha_registro": {
+            "$date": "2026-10-18T02:28:33Z"
+        },
+        "marca": "Dell",
+        "modelo": "Latitude 5430",
+        "nombre": "Laptop Dell Latitude 5430",
+        "serie": "DLL-5430-0012",
+        "tipo": "Laptop",
+        "ubicacion": "Edificio A - Laboratorio 01"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cdfe1f274a3e82519a"
+        },
+        "codigo": "ACT-LAB02-008",
+        "estado": "Operativo",
+        "fecha_registro": {
+            "$date": "2026-10-21T02:28:33Z"
+        },
+        "marca": "Cisco",
+        "modelo": "Catalyst 2960-X",
+        "nombre": "Switch Cisco Catalyst 2960-X",
+        "serie": "CSC-2960-0008",
+        "tipo": "Switch",
+        "ubicacion": "Edificio B - Rack Laboratorio 02"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cdfe1f274a3e82519b"
+        },
+        "codigo": "ACT-ADM01-003",
+        "estado": "En Mantenimiento",
+        "fecha_registro": {
+            "$date": "2026-10-26T02:28:33Z"
+        },
+        "marca": "HP",
+        "modelo": "LaserJet Pro M404dn",
+        "nombre": "Impresora HP LaserJet Pro M404dn",
+        "serie": "HPL-404-0003",
+        "tipo": "Impresora",
+        "ubicacion": "Bloque Administrativo - Secretaria"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cdfe1f274a3e82519c"
+        },
+        "codigo": "ACT-LAB02-019",
+        "estado": "Operativo",
+        "fecha_registro": {
+            "$date": "2026-10-28T02:28:33Z"
+        },
+        "marca": "Lenovo",
+        "modelo": "ThinkPad E14 Gen 4",
+        "nombre": "Laptop Lenovo ThinkPad E14 Gen 4",
+        "serie": "LNV-E14-0019",
+        "tipo": "Laptop",
+        "ubicacion": "Edificio B - Laboratorio 02"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cdfe1f274a3e82519d"
+        },
+        "codigo": "ACT-AUL03-021",
+        "estado": "Operativo",
+        "fecha_registro": {
+            "$date": "2026-10-31T02:28:33Z"
+        },
+        "marca": "BenQ",
+        "modelo": "MX560",
+        "nombre": "Proyector BenQ MX560",
+        "serie": "BNQ-560-0021",
+        "tipo": "Proyector",
+        "ubicacion": "Edificio C - Aula 302"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cdfe1f274a3e82519e"
+        },
+        "codigo": "ACT-RED01-004",
+        "estado": "Operativo",
+        "fecha_registro": {
+            "$date": "2026-11-03T02:28:33Z"
+        },
+        "marca": "Aruba",
+        "modelo": "2530-24G",
+        "nombre": "Switch Aruba 2530-24G",
+        "serie": "ARB-2530-0004",
+        "tipo": "Switch",
+        "ubicacion": "Centro de Datos - Piso 1"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cefe1f274a3e82519f"
+        },
+        "codigo": "ACT-BIB01-011",
+        "estado": "Operativo",
+        "fecha_registro": {
+            "$date": "2026-11-05T02:28:33Z"
+        },
+        "marca": "Epson",
+        "modelo": "EcoTank L6270",
+        "nombre": "Impresora Epson EcoTank L6270",
+        "serie": "EPS-6270-0011",
+        "tipo": "Impresora",
+        "ubicacion": "Biblioteca General - Planta Baja"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cefe1f274a3e8251a0"
+        },
+        "codigo": "ACT-LAB03-030",
+        "estado": "En Mantenimiento",
+        "fecha_registro": {
+            "$date": "2026-11-10T02:28:33Z"
+        },
+        "marca": "HP",
+        "modelo": "ProBook 450 G9",
+        "nombre": "Laptop HP ProBook 450 G9",
+        "serie": "HPP-450-0030",
+        "tipo": "Laptop",
+        "ubicacion": "Edificio C - Laboratorio 03"
+    },
+    {
+        "_id": {
+            "$oid": "6b20a5cefe1f274a3e8251a1"
+        },
+        "codigo": "ACT-AUD01-002",
+        "estado": "Operativo",
+        "fecha_registro": {
+            "$date": "2026-11-13T02:28:33Z"
+        },
+        "marca": "Optoma",
+        "modelo": "X371",
+        "nombre": "Proyector Optoma X371",
+        "serie": "OPT-371-0002",
+        "tipo": "Proyector",
+        "ubicacion": "Auditorio Principal"
+    }
+]
