@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpDesk ESPE - Portal Usuario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar navbar-dark bg-success px-3">
+        <span class="navbar-brand">HelpDesk ESPE | Portal de Soporte</span>
+        <div class="ms-auto d-flex align-items-center gap-3 text-white">
+            <span id="userInfo" class="small"></span>
+            <button class="btn btn-outline-light btn-sm" onclick="cerrarSesion()">Salir</button>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row g-4">
+            <!-- Reportar incidencia (listo para escáner QR HID) -->
+            <div class="col-lg-5">
+                <div class="card kpi-card p-3">
+                    <h6 class="fw-bold mb-3">Reportar Nueva Incidencia</h6>
+                    <div class="input-group input-group-sm mb-3">
+                        <input type="text" id="qrInput" class="form-control"
+                            placeholder="Escanee o escriba código (ej. ACT-LAB01-045)">
+                        <button class="btn btn-outline-success" type="button" onclick="buscarPorQr()">Buscar QR</button>
+                    </div>
+                    <div id="infoEquipo" class="alert alert-info py-2 small d-none"></div>
+
+                    <form id="formTicket">
+                        <div class="mb-2">
+                            <label class="form-label small">Equipo (Activo TI)</label>
+                            <select id="tActivo" class="form-select form-select-sm" required></select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">Título de la falla</label>
+                            <input id="tTitulo" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small">Prioridad (SLA automático)</label>
+                            <select id="tPrioridad" class="form-select form-select-sm">
+                                <option value="Critica">Crítica (2h)</option>
+                                <option value="Alta">Alta (4h)</option>
+                                <option value="Media" selected>Media (12h)</option>
+                                <option value="Baja">Baja (24h)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small">Descripción</label>
+                            <textarea id="tDescripcion" class="form-control form-control-sm" rows="3"
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-sm w-100">Crear Ticket</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Mis Tickets -->
+            <div class="col-lg-7">
+                <div class="card kpi-card p-3">
+                    <h6 class="fw-bold mb-3">Mis Tickets Reportados</h6>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle small">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Equipo</th>
+                                    <th>Título</th>
+                                    <th>Estado</th>
+                                    <th>SLA</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyMisTickets"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Comentarios Usuario -->
+    <div class="modal fade" id="modalDetalle" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="mdTitulo"></h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="mdComentarios" class="comment-box border rounded p-2 bg-light small mb-3"></div>
+                    <div class="input-group input-group-sm">
+                        <input id="mdNuevoComentario" class="form-control" placeholder="Agregar comentario...">
+                        <button class="btn btn-success" onclick="enviarComentarioUsuario()">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/portal.js"></script>
+</body>
+
+</html>
