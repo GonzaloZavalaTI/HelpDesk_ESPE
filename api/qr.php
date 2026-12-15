@@ -26,6 +26,17 @@ try {
         sendError("No existe ningun activo registrado con el codigo {$codigo}.", 404);
     }
 
+    // Por defecto codifica el codigo plano (HID); con ?modo=url genera enlace directo para camara movil
+    $modo = strtolower(trim((string) ($_GET['modo'] ?? 'codigo')));
+    $contenidoQr = $codigo;
+
+    if ($modo === 'url') {
+        $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+        $host = trim((string) ($_GET['host'] ?? ($_SERVER['HTTP_HOST'] ?? 'localhost')));
+        $basePath = rtrim(dirname(dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/\\');
+        $contenidoQr = $scheme . '://' . $host . $basePath . '/public/mobile-qr.html?codigo=' . rawurlencode($codigo);
+    }
+
     $options = new QROptions([
         'outputType' => QROutputInterface::GDIMAGE_PNG,
         'outputBase64' => false,
@@ -33,11 +44,15 @@ try {
         'imageTransparent' => false,
     ]);
 
-    $pngBinario = (new QRCode($options))->render($codigo);
+    $pngBinario = (new QRCode($options))->render($contenidoQr);
+
+    if (ob_get_length()) {
+        ob_end_clean();
+    }
 
     http_response_code(200);
     header('Content-Type: image/png');
-    header('Cache-Control: public, max-age=3600');
+    header('Cache-Control: no-cache, must-revalidate');
     echo $pngBinario;
     exit;
 } catch (Throwable $e) {
