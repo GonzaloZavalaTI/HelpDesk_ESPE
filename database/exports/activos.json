@@ -1,12 +1,12 @@
 [
     {
         "_id": {
-            "$oid": "6b20a5ccfe1f274a3e825198"
+            "$oid": "6b22c7cda859d0d037a8d6f5"
         },
         "codigo": "ACT-LAB01-045",
         "estado": "Operativo",
         "fecha_registro": {
-            "$date": "2026-10-16T02:28:33Z"
+            "$date": "2026-10-17T17:18:12Z"
         },
         "marca": "Epson",
         "modelo": "PowerLite X49",
@@ -17,12 +17,12 @@
     },
     {
         "_id": {
-            "$oid": "6b20a5ccfe1f274a3e825199"
+            "$oid": "6b22c7cda859d0d037a8d6f6"
         },
         "codigo": "ACT-LAB01-012",
         "estado": "Operativo",
         "fecha_registro": {
-            "$date": "2026-10-18T02:28:33Z"
+            "$date": "2026-10-19T17:18:12Z"
         },
         "marca": "Dell",
         "modelo": "Latitude 5430",
@@ -33,12 +33,12 @@
     },
     {
         "_id": {
-            "$oid": "6b20a5cdfe1f274a3e82519a"
+            "$oid": "6b22c7cda859d0d037a8d6f7"
         },
         "codigo": "ACT-LAB02-008",
         "estado": "Operativo",
         "fecha_registro": {
-            "$date": "2026-10-21T02:28:33Z"
+            "$date": "2026-10-22T17:18:12Z"
         },
         "marca": "Cisco",
         "modelo": "Catalyst 2960-X",
@@ -49,12 +49,12 @@
     },
     {
         "_id": {
-            "$oid": "6b20a5cdfe1f274a3e82519b"
+            "$oid": "6b22c7cda859d0d037a8d6f8"
         },
         "codigo": "ACT-ADM01-003",
         "estado": "En Mantenimiento",
         "fecha_registro": {
-            "$date": "2026-10-26T02:28:33Z"
+            "$date": "2026-10-27T17:18:12Z"
         },
         "marca": "HP",
         "modelo": "LaserJet Pro M404dn",
@@ -65,12 +65,12 @@
     },
     {
         "_id": {
-            "$oid": "6b20a5cdfe1f274a3e82519c"
+            "$oid": "6b22c7cda859d0d037a8d6f9"
         },
         "codigo": "ACT-LAB02-019",
         "estado": "Operativo",
         "fecha_registro": {
-            "$date": "2026-10-28T02:28:33Z"
+            "$date": "2026-10-29T17:18:12Z"
         },
         "marca": "Lenovo",
         "modelo": "ThinkPad E14 Gen 4",
@@ -81,12 +81,12 @@
     },
     {
         "_id": {
-            "$oid": "6b20a5cdfe1f274a3e82519d"
+            "$oid": "6b22c7cea859d0d037a8d6fa"
         },
         "codigo": "ACT-AUL03-021",
         "estado": "Operativo",
         "fecha_registro": {
-            "$date": "2026-10-31T02:28:33Z"
+            "$date": "2026-11-01T17:18:12Z"
         },
         "marca": "BenQ",
         "modelo": "MX560",
@@ -97,12 +97,12 @@
     },
     {
         "_id": {
-            "$oid": "6b20a5cdfe1f274a3e82519e"
+            "$oid": "6b22c7cea859d0d037a8d6fb"
         },
         "codigo": "ACT-RED01-004",
         "estado": "Operativo",
         "fecha_registro": {
-            "$date": "2026-11-03T02:28:33Z"
+            "$date": "2026-11-04T17:18:12Z"
         },
         "marca": "Aruba",
         "modelo": "2530-24G",
@@ -113,12 +113,12 @@
     },
     {
         "_id": {
-            "$oid": "6b20a5cefe1f274a3e82519f"
+            "$oid": "6b22c7cea859d0d037a8d6fc"
         },
         "codigo": "ACT-BIB01-011",
         "estado": "Operativo",
         "fecha_registro": {
-            "$date": "2026-11-05T02:28:33Z"
+            "$date": "2026-11-06T17:18:12Z"
         },
         "marca": "Epson",
         "modelo": "EcoTank L6270",
@@ -129,12 +129,12 @@
     },
     {
         "_id": {
-            "$oid": "6b20a5cefe1f274a3e8251a0"
+            "$oid": "6b22c7cea859d0d037a8d6fd"
         },
         "codigo": "ACT-LAB03-030",
         "estado": "En Mantenimiento",
         "fecha_registro": {
-            "$date": "2026-11-10T02:28:33Z"
+            "$date": "2026-11-11T17:18:12Z"
         },
         "marca": "HP",
         "modelo": "ProBook 450 G9",
@@ -145,12 +145,12 @@
     },
     {
         "_id": {
-            "$oid": "6b20a5cefe1f274a3e8251a1"
+            "$oid": "6b22c7cea859d0d037a8d6fe"
         },
         "codigo": "ACT-AUD01-002",
         "estado": "Operativo",
         "fecha_registro": {
-            "$date": "2026-11-13T02:28:33Z"
+            "$date": "2026-11-14T17:18:12Z"
         },
         "marca": "Optoma",
         "modelo": "X371",

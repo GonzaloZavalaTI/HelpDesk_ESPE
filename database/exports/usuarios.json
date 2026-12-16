@@ -1,72 +1,72 @@
 [
     {
         "_id": {
-            "$oid": "6b20a5cbfe1f274a3e825193"
+            "$oid": "6b22c7cca859d0d037a8d6f0"
         },
         "email": "admin@espe.edu.ec",
         "activo": true,
         "departamento": "Soporte TI",
         "fecha_creacion": {
-            "$date": "2026-11-15T02:28:31Z"
+            "$date": "2026-11-16T17:18:11Z"
         },
         "nombre": "Carlos Mendoza",
-        "password": "$2y$10$OUVfY9jnVVrSil4wpQip\/eClhWhZJLH7yAzg3EOyigSywQ42TkszO",
+        "password": "$2y$10$48dwvf8DTXD5oehMzO5oluYHwrRGNowvYdZJ9\/X4jgBvLR3xLvMLy",
         "rol": "admin_tecnico"
     },
     {
         "_id": {
-            "$oid": "6b20a5cbfe1f274a3e825194"
+            "$oid": "6b22c7cca859d0d037a8d6f1"
         },
         "email": "tecnico1@espe.edu.ec",
         "activo": true,
         "departamento": "Soporte TI",
         "fecha_creacion": {
-            "$date": "2026-11-17T02:28:31Z"
+            "$date": "2026-11-18T17:18:11Z"
         },
         "nombre": "Andrea Morales",
-        "password": "$2y$10$Z3AB597LW.neEX6E\/yDMc.5KWgix.OQd5WU.zGFefneXWDACeBzCG",
+        "password": "$2y$10$nAO7WPTmjTmnAspRfH6oz.gertixpkg\/89IUDH2B073fhopiLbTI6",
         "rol": "admin_tecnico"
     },
     {
         "_id": {
-            "$oid": "6b20a5cbfe1f274a3e825195"
+            "$oid": "6b22c7cca859d0d037a8d6f2"
         },
         "email": "tecnico2@espe.edu.ec",
         "activo": true,
         "departamento": "Redes y Hardware",
         "fecha_creacion": {
-            "$date": "2026-11-20T02:28:32Z"
+            "$date": "2026-11-21T17:18:11Z"
         },
         "nombre": "Luis Paredes",
-        "password": "$2y$10$VutFRAUOvdTXcMX.Fhlo0OW\/n2DaCa4RmuaMA747IlJQtAu1L4up.",
+        "password": "$2y$10$hlld9pkesezm1AHR412ovOSXpuCJY05wfy1RUIiqR\/0Noft\/G2BMK",
         "rol": "admin_tecnico"
     },
     {
         "_id": {
-            "$oid": "6b20a5cbfe1f274a3e825196"
+            "$oid": "6b22c7cca859d0d037a8d6f3"
         },
         "email": "docente@espe.edu.ec",
         "activo": true,
         "departamento": "Ciencias de la Computacion",
         "fecha_creacion": {
-            "$date": "2026-11-25T02:28:32Z"
+            "$date": "2026-11-26T17:18:11Z"
         },
         "nombre": "Maria Fernanda Ruiz",
-        "password": "$2y$10$d7d8SSnDpi05LRl5NutCr.MliAxH8xSFKho6N6xQ6FJrjCu9GMDt2",
+        "password": "$2y$10$Vw5DcgihJbaRIO7UIPmfMuHhiQr\/qswQB8DG6e5qwBA1YJBPTMxeK",
         "rol": "usuario_final"
     },
     {
         "_id": {
-            "$oid": "6b20a5ccfe1f274a3e825197"
+            "$oid": "6b22c7cda859d0d037a8d6f4"
         },
         "email": "estudiante@espe.edu.ec",
         "activo": true,
         "departamento": "Laboratorio Redes",
         "fecha_creacion": {
-            "$date": "2026-11-27T02:28:32Z"
+            "$date": "2026-11-28T17:18:11Z"
         },
         "nombre": "Diego Salazar",
-        "password": "$2y$10$gQjHpHGrgvDKpf8OCNCTb.lqSi3ArFGCnnecPsKEvNyDh1hn2iYMi",
+        "password": "$2y$10$PfbfcPhoiVUz8taKxuPkHuQ.gW62ny1u4hSzzGecOKoxISRUJTOYu",
         "rol": "usuario_final"
     }
 ]
