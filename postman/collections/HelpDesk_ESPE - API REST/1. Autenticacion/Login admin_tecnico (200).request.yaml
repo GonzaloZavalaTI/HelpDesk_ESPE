@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/api/auth/login.php"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "admin@espe.edu.ec",
+      "password": "Admin123*"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Login exitoso 200', function () { pm.response.to.have.status(200); });
+      pm.test('Rol admin_tecnico', function () { pm.expect(pm.response.json().usuario.rol).to.eql('admin_tecnico'); });
+    language: text/javascript
+order: 3000

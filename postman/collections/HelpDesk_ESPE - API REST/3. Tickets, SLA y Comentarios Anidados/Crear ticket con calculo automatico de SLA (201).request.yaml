@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{base_url}}/api/tickets.php"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "activo_codigo": "ACT-LAB01-045",
+      "titulo": "Prueba automatizada Postman SLA Critica",
+      "descripcion": "Validacion de creacion de ticket y comentario inicial anidado.",
+      "prioridad": "Critica",
+      "tecnico_email": "tecnico1@espe.edu.ec"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 201 Created', function () { pm.response.to.have.status(201); });
+      const body = pm.response.json();
+      pm.test('SLA Critica es 2 horas', function () { pm.expect(body.ticket.sla_horas).to.eql(2); });
+      pm.collectionVariables.set('ticket_prueba', body.ticket.codigo_ticket);
+    language: text/javascript
+order: 2000

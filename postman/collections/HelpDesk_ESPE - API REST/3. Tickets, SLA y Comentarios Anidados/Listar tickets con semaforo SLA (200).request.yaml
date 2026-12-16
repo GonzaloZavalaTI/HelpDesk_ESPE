@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{base_url}}/api/tickets.php"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function () { pm.response.to.have.status(200); });
+      pm.test('Minimo 15 tickets', function () { pm.expect(pm.response.json().total).to.be.at.least(15); });
+    language: text/javascript
+order: 1000

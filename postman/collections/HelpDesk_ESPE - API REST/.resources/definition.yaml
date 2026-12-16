@@ -1,0 +1,5 @@
+$kind: collection
+description: Coleccion ejecutable para validar autenticacion, CRUD de activos, QR, tickets con SLA y comentarios anidados, dashboard con Aggregation Pipelines y acta PDF.
+variables:
+  base_url: http://localhost/HelpDesk_ESPE
+  ticket_prueba: TCK-2026-001

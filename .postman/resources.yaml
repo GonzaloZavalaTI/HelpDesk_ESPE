@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 18e9a9ce-b1a9-438a-8045-9e1f92b47073
+
+cloudResources:
+  collections:
+    ../postman/collections/HelpDesk_ESPE - API REST: b84f7f29-9acc-4097-b684-81baf49eda31
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

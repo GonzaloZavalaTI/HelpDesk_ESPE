@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{base_url}}/api/activos.php"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "codigo": "ACT-TEST-999",
+      "nombre": "Monitor Dell P2422H",
+      "tipo": "Monitor",
+      "marca": "Dell",
+      "modelo": "P2422H",
+      "serie": "DLL-2422-0999",
+      "ubicacion": "Laboratorio Pruebas",
+      "estado": "Operativo"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Status 201 Created', function () { pm.response.to.have.status(201); });
+    language: text/javascript
+order: 5000

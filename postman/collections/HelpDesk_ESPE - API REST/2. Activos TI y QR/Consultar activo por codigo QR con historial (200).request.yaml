@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{base_url}}/api/activos.php?codigo=ACT-LAB01-045"
+method: GET
+queryParams:
+  codigo: ACT-LAB01-045
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function () { pm.response.to.have.status(200); });
+      pm.test('Incluye historial_tickets', function () { pm.expect(pm.response.json()).to.have.property('historial_tickets'); });
+    language: text/javascript
+order: 2000

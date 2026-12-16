@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/api/auth/login.php"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "docente@espe.edu.ec",
+      "password": "Usuario123*"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function () { pm.response.to.have.status(200); });
+      pm.test('Rol usuario_final', function () { pm.expect(pm.response.json().usuario.rol).to.eql('usuario_final'); });
+    language: text/javascript
+order: 1000

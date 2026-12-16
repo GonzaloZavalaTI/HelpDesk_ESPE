@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/api/activos.php"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "codigo": "ACT-TEST-999",
+      "estado": "En Mantenimiento"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test('Status 200', function () { pm.response.to.have.status(200); });
+    language: text/javascript
+order: 6000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/api/dashboard.php"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function () { pm.response.to.have.status(200); });
+      const g = pm.response.json().graficos;
+      pm.test('Contiene los 3 pipelines requeridos', function () {
+        pm.expect(g).to.have.property('tickets_por_estado');
+        pm.expect(g).to.have.property('carga_por_tecnico');
+        pm.expect(g).to.have.property('sla_semanal');
+      });
+    language: text/javascript
+order: 1000

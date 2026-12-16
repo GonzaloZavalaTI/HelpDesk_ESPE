@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{base_url}}/api/tickets.php"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "codigo_ticket": "{{ticket_prueba}}",
+      "estado": "Resuelto",
+      "comentario": "Incidencia verificada y cerrada dentro del tiempo SLA."
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status 200', function () { pm.response.to.have.status(200); });
+      const t = pm.response.json().ticket;
+      pm.test('Estado actualizado a Resuelto', function () { pm.expect(t.estado).to.eql('Resuelto'); });
+      pm.test('Comentarios anidados registrados', function () { pm.expect(t.comentarios.length).to.be.at.least(2); });
+    language: text/javascript
+order: 3000
